@@ -1,7 +1,20 @@
 <?php
 session_start();
 
-$contohArray = ["saya", "fitri", "indriani"];
+include("fungsi.php");
+
+echo "hai <b>sayang</b> kamu";
+echo bersihkan("hai <b>sayang</b> kamu");
+echo "<script>alert('hai');</script>";
+echo bersihkan("<script>alert('hai');</script>");
+// echo "<style>
+// {
+//     font-weight: bolder;
+//     color: white;
+// }
+// </style>";
+
+$contohArray = ["isma", "fitri", "indriani"];
 echo $contohArray[0];
 
 // P7: Memproses data formulir dan menyimpannya ke dalam session.
@@ -20,26 +33,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$minat = [];
 	}
 
-	// Menyimpan setiap nilai formulir ke dalam session secara terpisah.
-	$_SESSION["nama"] = $nama;
-	$_SESSION["email"] = $email;
-	$_SESSION["semester"] = $semesterForm;
-	$_SESSION["tanggal"] = $tanggal;
-	$_SESSION["jenis_pesan"] = $jenisPesan;
-	$_SESSION["minat"] = $minat;
-	$_SESSION["prodi"] = $prodi;
-	$_SESSION["pesan"] = $pesan;
+	// Menyimpan ke dalam array session
+	$_SESSION["form_data"] = [
+		"nama" => $nama,
+		"email" => $email,
+		"semester" => $semesterForm,
+		"tanggal" => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"minat" => $minat,
+		"prodi" => $prodi,
+		"pesan" => $pesan
+	];
 
 	// PRG: mencegah pengiriman POST berulang ketika halaman dimuat ulang.
 	header("Location: index.php#contact");
 	exit;
 }
 
+echo $_SESSION["form_data"]["nama"] ?? "";
+
 // Mengamankan data sebelum ditampilkan kembali ke halaman HTML.
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
-$nim = "0344300002";
-$namaMahasiswa = "Cantika Putih";
+$nim = "2611500058";
+$namaMahasiswa = "Anggi Kharisma";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
 $semester = 4;
@@ -182,7 +199,7 @@ switch ($programStudi) {
 
 			<p>
 				Kunjungi
-				<a target="_blank" href="https://github.com/2611500058-ui/2611500058-PWB-26270/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
+				<a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
 			</p>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
@@ -265,19 +282,34 @@ switch ($programStudi) {
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
-			<?php if (isset($_SESSION["nama"])): ?>
+			<?php if (isset($_SESSION["form_data"])): ?>
 				<article id="hasilKontak" class="submission-result" aria-live="polite">
 					<h3>Data Formulir yang Dikirim</h3>
-					<p><strong>Nama Lengkap:</strong> <?= htmlspecialchars($_SESSION["nama"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Email:</strong> <?= htmlspecialchars($_SESSION["email"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Semester:</strong> <?= htmlspecialchars($_SESSION["semester"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Tanggal Kunjungan:</strong> <?= htmlspecialchars($_SESSION["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Jenis Pesan:</strong> <?= htmlspecialchars($_SESSION["jenis_pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Topik yang Diminati:</strong>
-						<?= htmlspecialchars(implode(", ", $_SESSION["minat"] ?? []), ENT_QUOTES, "UTF-8") ?>
-					</p>
-					<p><strong>Program Studi:</strong> <?= htmlspecialchars($_SESSION["prodi"] ?? "", ENT_QUOTES, "UTF-8") ?></p>
-					<p><strong>Pesan:</strong> <?= nl2br(htmlspecialchars($_SESSION["pesan"] ?? "", ENT_QUOTES, "UTF-8")) ?></p>
+					<?php
+					$labels = [
+						"nama" => "Nama Lengkap",
+						"email" => "Email",
+						"semester" => "Semester",
+						"tanggal" => "Tanggal Kunjungan",
+						"jenis_pesan" => "Jenis Pesan",
+						"minat" => "Topik yang Diminati",
+						"prodi" => "Program Studi",
+						"pesan" => "Pesan"
+					];
+
+				foreach ($labels as $key => $label):
+					$value = $_SESSION["form_data"][$key] ?? "";
+					if ($key === "minat"):
+						$displayValue = is_array($value) ? implode(", ", $value) : "";
+						$displayValue = bersihkan($displayValue);
+					elseif ($key === "pesan"):
+						$displayValue = nl2br(bersihkan($value));
+					else:
+						$displayValue = bersihkan($value);
+					endif;
+				?>
+					<p><strong><?= tebal(bersihkan($label)) ?>:</strong> <?= $displayValue ?></p>
+				<?php endforeach; ?>
 				</article>
 			<?php endif; ?>
 		</section>
