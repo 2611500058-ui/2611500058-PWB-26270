@@ -14,7 +14,7 @@ echo bersihkan("<script>alert('hai');</script>");
 // }
 // </style>";
 
-$contohArray = ["isma", "fitri", "indriani"];
+$contohArray = ["anggi", "isma", "cantika"];
 echo $contohArray[0];
 
 // P7: Memproses data formulir dan menyimpannya ke dalam session.
