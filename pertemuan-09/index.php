@@ -57,15 +57,15 @@ echo $_SESSION["form_data"]["nama"] ?? "";
 // Bagian 1: Variabel dan konstanta
 $nim = "2611500058";
 $namaMahasiswa = "Anggi Kharisma";
-$programStudi = "SI";
+$programStudi = "TI";
 $tahunAkademik = "2026/2027";
-$semester = 4;
+$semester = 1;
 $ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "satpamal";
+const PROFIL_GITHUB = "2611500058-ui";
 
 // Bagian 2: Operator
 $batasSemester = 8;
