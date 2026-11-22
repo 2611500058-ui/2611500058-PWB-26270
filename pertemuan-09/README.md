@@ -1,1 +1,1 @@
-- menyalin artefak pertemuan 8 ke pertemuan 9
+- menyalin artefak pertemuan 8 ke pertemuan 9 dan menaruh link url github : https://github.com/2611500058-ui/2611500058-PWB-26270/ 
