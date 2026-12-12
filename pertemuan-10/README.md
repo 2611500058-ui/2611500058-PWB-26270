@@ -13,3 +13,4 @@
 13. memeriksa struktur tabel dan memperbaiki ketidaksesuaian
 14. mempelajari perintah SQL insert
 15. mengekspor basis data ke berkas SQL
+16. memeriksa kelengkapan berkas ekspor SQL
