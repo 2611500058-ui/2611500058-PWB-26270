@@ -9,3 +9,4 @@
 9. memeriksa rancangan akhir struktur tabel kontak
 10. membuka phpMyAdmin untuk pembuatan basis data
 11. membuat basis data db_pwd_2611500058
+12. mengenal perintah DDL CREATE DATABASE dan CREATE TABLE
