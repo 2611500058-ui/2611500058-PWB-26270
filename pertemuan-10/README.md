@@ -6,3 +6,4 @@
 6. menentukan nama basis data dan tabel P10
 7. bmerancang atribut dan tipe data tabel kontak
 8. menentukan primary key dan auto increment tabel kontak
+9. memeriksa rancangan akhir struktur tabel kontak
