@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+require_once("koneksi.php");
 include("fungsi.php");
 
 echo "hai <b>sayang</b> kamu";
