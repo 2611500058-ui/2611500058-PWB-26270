@@ -4,3 +4,4 @@
 4. memuat berkas koneksi.php menggunakan require_once()
 5. mengintegrasikan koneksi pada halaman utama
 6. menampilkan data basis data pada halaman web menggunakan foreach
+7. menambahkan ekspor basis data praktikum
