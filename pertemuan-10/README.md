@@ -7,3 +7,4 @@
 7. bmerancang atribut dan tipe data tabel kontak
 8. menentukan primary key dan auto increment tabel kontak
 9. memeriksa rancangan akhir struktur tabel kontak
+10. membuka phpMyAdmin untuk pembuatan basis data
