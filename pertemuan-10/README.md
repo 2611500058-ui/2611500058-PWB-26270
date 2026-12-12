@@ -11,3 +11,4 @@
 11. membuat basis data db_pwd_2611500058
 12. mengenal perintah DDL CREATE DATABASE dan CREATE TABLE
 13. memeriksa struktur tabel dan memperbaiki ketidaksesuaian
+14. mempelajari perintah SQL insert
