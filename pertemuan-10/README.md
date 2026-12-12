@@ -4,3 +4,4 @@
 4. mengidentifikasi kebutuhan data formulir kontak P10
 5. menentukan representasi data pilihan minat
 6. menentukan nama basis data dan tabel P10
+7. bmerancang atribut dan tipe data tabel kontak
