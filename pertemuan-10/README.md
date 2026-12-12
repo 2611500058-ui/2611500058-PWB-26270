@@ -1,0 +1,1 @@
+1.menyalin artefak pertemuan-09 ke pertemuan-10 sebagai baseline
