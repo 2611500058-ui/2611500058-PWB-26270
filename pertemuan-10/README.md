@@ -12,3 +12,4 @@
 12. mengenal perintah DDL CREATE DATABASE dan CREATE TABLE
 13. memeriksa struktur tabel dan memperbaiki ketidaksesuaian
 14. mempelajari perintah SQL insert
+15. mengekspor basis data ke berkas SQL
