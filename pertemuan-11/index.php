@@ -3,21 +3,18 @@ session_start();
 require_once("koneksi.php");
 include("fungsi.php");
 
-echo "hai <b>sayang</b> kamu";
-echo bersihkan("hai <b>sayang</b> kamu");
-echo "<script>alert('hai');</script>";
-echo bersihkan("<script>alert('hai');</script>");
-// echo "<style>
-// {
-//     font-weight: bolder;
-//     color: white;
-// }
-// </style>";
+$query = "SELECT * FROM tbl_kontak_2611500058 ORDER BY id DESC";
+$result = mysqli_query($koneksi, $query);
 
-$contohArray = ["anggi", "isma", "cantika"];
-echo $contohArray[0];
+if (!$result) {
+	die("Kueri gagal: " . mysqli_error($koneksi));
+}
 
-// P7: Memproses data formulir dan menyimpannya ke dalam session.
+$data_kontak = [];
+while ($baris = mysqli_fetch_assoc($result)) {
+	$data_kontak[] = $baris;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$nama = trim((string) ($_POST["nama"] ?? ""));
 	$email = trim((string) ($_POST["email"] ?? ""));
@@ -28,12 +25,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$prodi = trim((string) ($_POST["prodi"] ?? ""));
 	$pesan = trim((string) ($_POST["pesan"] ?? ""));
 
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
 	if (!is_array($minat)) {
 		$minat = [];
 	}
 
-	// Menyimpan ke dalam array session
 	$_SESSION["form_data"] = [
 		"nama" => $nama,
 		"email" => $email,
@@ -45,16 +40,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		"pesan" => $pesan
 	];
 
-	// PRG: mencegah pengiriman POST berulang ketika halaman dimuat ulang.
 	header("Location: index.php#contact");
 	exit;
 }
 
-echo $_SESSION["form_data"]["nama"] ?? "";
-
-// Mengamankan data sebelum ditampilkan kembali ke halaman HTML.
-// P6: PHP dasar dan pemrograman sisi peladen
-// Bagian 1: Variabel dan konstanta
 $nim = "2611500058";
 $namaMahasiswa = "Anggi Kharisma";
 $programStudi = "TI";
@@ -67,13 +56,11 @@ $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "2611500058-ui";
 
-// Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
 $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
-// Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
 	$keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
@@ -84,7 +71,6 @@ if ($semester < 3) {
 
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
 
-// Bagian 4: Percabangan switch-case-default
 switch ($programStudi) {
 	case "SI":
 		$fokusProgramStudi = "Sistem informasi dan proses bisnis";
@@ -156,7 +142,6 @@ switch ($programStudi) {
 				<h3>Target Belajar (Perulangan for)</h3>
 				<ol>
 					<?php
-					// Perulangan for tanpa array; materi larik dibahas pada P9.
 					for ($i = 1; $i <= 5; $i++) {
 						echo "<li>Target belajar ke-" . $i . ": ";
 						switch ($i) {
@@ -187,7 +172,7 @@ switch ($programStudi) {
 					$nomorSemester = 1;
 					while ($nomorSemester <= 3) {
 						echo "<li>Semester " . $nomorSemester . "</li>";
-						$nomorSemester++; // operator penugasan
+						$nomorSemester++;
 					}
 					?>
 				</ol>
@@ -205,59 +190,42 @@ switch ($programStudi) {
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
-
-					<input
-						class="input-form"
-						type="text"
-						id="nama"
-						name="nama"
-						placeholder="Masukkan nama lengkap"
-						minlength="3"
-						maxlength="50"
-						required />
+					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
 				</div>
 
 				<div class="form-group">
 					<label for="email">Email</label><br />
-
 					<input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required />
 				</div>
 
 				<div class="form-group">
 					<label for="semester">Semester</label><br />
-
 					<input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
 				</div>
 
 				<div class="form-group">
 					<label for="tanggal">Tanggal Kunjungan</label><br />
-
 					<input class="input-form" type="date" id="tanggal" name="tanggal" required />
 				</div>
 
 				<div class="form-group">
 					<p>Jenis Pesan</p>
-
 					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
 					<label for="pertanyaan">Pertanyaan</label>
-
 					<input type="radio" id="saran" name="jenis_pesan" value="saran" />
 					<label for="saran">Saran</label>
 				</div>
 
 				<div class="form-group">
 					<p>Topik yang Diminati</p>
-
 					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
 					<label for="minat-html">HTML</label>
-
 					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
 					<label for="minat-css">CSS</label>
 				</div>
 
 				<div class="form-group">
 					<label for="prodi">Program Studi</label><br />
-
 					<select class="input-form" id="prodi" name="prodi" required>
 						<option value="">-- Pilih Program Studi --</option>
 						<option value="SI">Sistem Informasi</option>
@@ -267,14 +235,7 @@ switch ($programStudi) {
 
 				<div class="form-group">
 					<label for="pesan">Pesan</label><br />
-
-					<textarea
-						class="input-form"
-						id="pesan"
-						name="pesan"
-						maxlength="300"
-						placeholder="Tulis pesan Anda"
-						required></textarea>
+					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
 				</div>
 
 				<button type="submit">Kirim</button>
@@ -282,36 +243,44 @@ switch ($programStudi) {
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
-			<?php if (isset($_SESSION["form_data"])): ?>
-				<article id="hasilKontak" class="submission-result" aria-live="polite">
-					<h3>Data Formulir yang Dikirim</h3>
-					<?php
-					$labels = [
-						"nama" => "Nama Lengkap",
-						"email" => "Email",
-						"semester" => "Semester",
-						"tanggal" => "Tanggal Kunjungan",
-						"jenis_pesan" => "Jenis Pesan",
-						"minat" => "Topik yang Diminati",
-						"prodi" => "Program Studi",
-						"pesan" => "Pesan"
-					];
-
-				foreach ($labels as $key => $label):
-					$value = $_SESSION["form_data"][$key] ?? "";
-					if ($key === "minat"):
-						$displayValue = is_array($value) ? implode(", ", $value) : "";
-						$displayValue = bersihkan($displayValue);
-					elseif ($key === "pesan"):
-						$displayValue = nl2br(bersihkan($value));
-					else:
-						$displayValue = bersihkan($value);
-					endif;
-				?>
-					<p><strong><?= tebal(bersihkan($label)) ?>:</strong> <?= $displayValue ?></p>
-				<?php endforeach; ?>
-				</article>
-			<?php endif; ?>
+			<article id="hasilKontak" class="submission-result" aria-live="polite">
+				<h3>Data Kontak</h3>
+				
+				<?php if (empty($data_kontak)): ?>
+					<p>Belum ada data kontak yang tersimpan.</p>
+				<?php else: ?>
+					<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Nama</th>
+								<th>Email</th>
+								<th>Semester</th>
+								<th>Tanggal</th>
+								<th>Jenis Pesan</th>
+								<th>Minat</th>
+								<th>Prodi</th>
+								<th>Pesan</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ($data_kontak as $kontak): ?>
+								<tr>
+									<td><?= bersihkan($kontak['id']) ?></td>
+									<td><?= bersihkan($kontak['nama']) ?></td>
+									<td><?= bersihkan($kontak['email']) ?></td>
+									<td><?= bersihkan($kontak['semester']) ?></td>
+									<td><?= bersihkan($kontak['tanggal']) ?></td>
+									<td><?= bersihkan($kontak['jenis_pesan']) ?></td>
+									<td><?= bersihkan($kontak['minat']) ?></td>
+									<td><?= bersihkan($kontak['prodi']) ?></td>
+									<td><?= nl2br(bersihkan($kontak['pesan'])) ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				<?php endif; ?>
+			</article>
 		</section>
 	</main>
 
