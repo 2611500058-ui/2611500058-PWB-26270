@@ -3,6 +3,7 @@ session_start();
 require_once("koneksi.php");
 include("fungsi.php");
 
+// Mengambil data dari database
 $query = "SELECT * FROM tbl_kontak_2611500058 ORDER BY id DESC";
 $result = mysqli_query($koneksi, $query);
 
@@ -15,35 +16,7 @@ while ($baris = mysqli_fetch_assoc($result)) {
 	$data_kontak[] = $baris;
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-	$nama = trim((string) ($_POST["nama"] ?? ""));
-	$email = trim((string) ($_POST["email"] ?? ""));
-	$semesterForm = trim((string) ($_POST["semester"] ?? ""));
-	$tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-	$jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-	$minat = $_POST["minat"] ?? [];
-	$prodi = trim((string) ($_POST["prodi"] ?? ""));
-	$pesan = trim((string) ($_POST["pesan"] ?? ""));
-
-	if (!is_array($minat)) {
-		$minat = [];
-	}
-
-	$_SESSION["form_data"] = [
-		"nama" => $nama,
-		"email" => $email,
-		"semester" => $semesterForm,
-		"tanggal" => $tanggal,
-		"jenis_pesan" => $jenisPesan,
-		"minat" => $minat,
-		"prodi" => $prodi,
-		"pesan" => $pesan
-	];
-
-	header("Location: index.php#contact");
-	exit;
-}
-
+// Variabel Profil Mahasiswa
 $nim = "2611500058";
 $namaMahasiswa = "Anggi Kharisma";
 $programStudi = "TI";
