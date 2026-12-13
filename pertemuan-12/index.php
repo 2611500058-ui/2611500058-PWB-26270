@@ -3,26 +3,84 @@ session_start();
 require_once("koneksi.php");
 include("fungsi.php");
 
-// Mengambil data dari database
+$errors = [];
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
+
+    $minat = $_POST["minat"] ?? [];
+    if (!is_array($minat)) { $minat = []; }
+    $minatStr = implode(", ", $minat); 
+
+    if (strlen($nama) < 3 || strlen($nama) > 50) {
+        $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Format email tidak valid.";
+    }
+    if (!is_numeric($semesterForm) || $semesterForm < 1 || $semesterForm > 14) {
+        $errors[] = "Semester harus berupa angka 1-14.";
+    }
+    if (empty($tanggal)) {
+        $errors[] = "Tanggal wajib diisi.";
+    }
+    if (empty($jenisPesan)) {
+        $errors[] = "Jenis pesan wajib dipilih.";
+    }
+    if (empty($minatStr)) {
+        $errors[] = "Pilih minimal satu topik minat.";
+    }
+    if (empty($prodi)) {
+        $errors[] = "Program studi wajib dipilih.";
+    }
+    if (strlen($pesan) < 1 || strlen($pesan) > 300) {
+        $errors[] = "Pesan harus diisi (maks 300 karakter).";
+    }
+
+    if (empty($errors)) {
+        $sql = "INSERT INTO tbl_kontak_2611500058 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = mysqli_prepare($koneksi, $sql);
+        
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "ssisssss", $nama, $email, $semesterForm, $tanggal, $jenisPesan, $minatStr, $prodi, $pesan);
+            
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION['flash'] = ['type' => 'success', 'msg' => 'Data berhasil disimpan!'];
+            } else {
+                $_SESSION['flash'] = ['type' => 'error', 'msg' => 'Gagal menyimpan data.'];
+            }
+            mysqli_stmt_close($stmt);
+        }
+
+        header("Location: index.php#contact");
+        exit;
+    } else {
+        $_SESSION['errors'] = $errors;
+        $_SESSION['old'] = [
+            'nama' => $nama, 'email' => $email, 'semester' => $semesterForm,
+            'tanggal' => $tanggal, 'jenis_pesan' => $jenisPesan,
+            'minat' => $minat, 'prodi' => $prodi, 'pesan' => $pesan
+        ];
+        
+        header("Location: index.php#contact");
+        exit;
+    }
+}
+
+$old_input = $_SESSION['old'] ?? [];
+unset($_SESSION['old']);
+
 $query = "SELECT * FROM tbl_kontak_2611500058 ORDER BY id DESC";
 $result = mysqli_query($koneksi, $query);
 
 if (!$result) {
 	die("Kueri gagal: " . mysqli_error($koneksi));
-}
-$errors = [];
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-	$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
-$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
-$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
-$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
-$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
-$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
-$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
-
-$minat = $_POST["minat"] ?? [];
-if (!is_array($minat)) { $minat = []; }
-$minatStr = implode(", ", $minat); 
 }
 
 $data_kontak = [];
@@ -30,7 +88,6 @@ while ($baris = mysqli_fetch_assoc($result)) {
 	$data_kontak[] = $baris;
 }
 
-// Variabel Profil Mahasiswa
 $nim = "2611500058";
 $namaMahasiswa = "Anggi Kharisma";
 $programStudi = "TI";
@@ -174,40 +231,58 @@ switch ($programStudi) {
 				<a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
 			</p>
 
+			<?php if (isset($_SESSION['flash'])): ?>
+				<div class="form-feedback-<?= $_SESSION['flash']['type'] ?>" style="margin-bottom: 15px; font-weight: bold; padding: 10px; border: 1px solid <?= $_SESSION['flash']['type'] == 'success' ? 'green' : 'red' ?>;">
+					<?= htmlspecialchars($_SESSION['flash']['msg']) ?>
+				</div>
+				<?php unset($_SESSION['flash']); ?>
+			<?php endif; ?>
+
+			<?php if (isset($_SESSION['errors']) && !empty($_SESSION['errors'])): ?>
+				<div class="form-feedback-error" style="margin-bottom: 15px;">
+					<ul>
+						<?php foreach ($_SESSION['errors'] as $error): ?>
+							<li><?= htmlspecialchars($error) ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<?php unset($_SESSION['errors']); ?>
+			<?php endif; ?>
+
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
-					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" value="<?= htmlspecialchars($old_input['nama'] ?? '') ?>" required />
 				</div>
 
 				<div class="form-group">
 					<label for="email">Email</label><br />
-					<input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required />
+					<input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" value="<?= htmlspecialchars($old_input['email'] ?? '') ?>" required />
 				</div>
 
 				<div class="form-group">
 					<label for="semester">Semester</label><br />
-					<input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
+					<input class="input-form" type="number" id="semester" name="semester" min="1" max="14" value="<?= htmlspecialchars($old_input['semester'] ?? '') ?>" required />
 				</div>
 
 				<div class="form-group">
 					<label for="tanggal">Tanggal Kunjungan</label><br />
-					<input class="input-form" type="date" id="tanggal" name="tanggal" required />
+					<input class="input-form" type="date" id="tanggal" name="tanggal" value="<?= htmlspecialchars($old_input['tanggal'] ?? '') ?>" required />
 				</div>
 
 				<div class="form-group">
 					<p>Jenis Pesan</p>
-					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+					<input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" <?= (isset($old_input['jenis_pesan']) && $old_input['jenis_pesan'] == 'pertanyaan') ? 'checked' : '' ?> required />
 					<label for="pertanyaan">Pertanyaan</label>
-					<input type="radio" id="saran" name="jenis_pesan" value="saran" />
+					<input type="radio" id="saran" name="jenis_pesan" value="saran" <?= (isset($old_input['jenis_pesan']) && $old_input['jenis_pesan'] == 'saran') ? 'checked' : '' ?> />
 					<label for="saran">Saran</label>
 				</div>
 
 				<div class="form-group">
 					<p>Topik yang Diminati</p>
-					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+					<input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= (isset($old_input['minat']) && in_array('HTML', $old_input['minat'])) ? 'checked' : '' ?> />
 					<label for="minat-html">HTML</label>
-					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+					<input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= (isset($old_input['minat']) && in_array('CSS', $old_input['minat'])) ? 'checked' : '' ?> />
 					<label for="minat-css">CSS</label>
 				</div>
 
@@ -215,14 +290,14 @@ switch ($programStudi) {
 					<label for="prodi">Program Studi</label><br />
 					<select class="input-form" id="prodi" name="prodi" required>
 						<option value="">-- Pilih Program Studi --</option>
-						<option value="SI">Sistem Informasi</option>
-						<option value="TI">Teknik Informatika</option>
+						<option value="SI" <?= (isset($old_input['prodi']) && $old_input['prodi'] == 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
+						<option value="TI" <?= (isset($old_input['prodi']) && $old_input['prodi'] == 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
 					</select>
 				</div>
 
 				<div class="form-group">
 					<label for="pesan">Pesan</label><br />
-					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= htmlspecialchars($old_input['pesan'] ?? '') ?></textarea>
 				</div>
 
 				<button type="submit">Kirim</button>
