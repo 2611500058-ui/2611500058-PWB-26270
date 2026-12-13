@@ -326,6 +326,23 @@ switch ($programStudi) {
 							</tr>
 						</thead>
 						<tbody>
+							  <?php foreach ($data_kontak as $kontak): ?>
+        <tr>
+            <td>
+                <?= bersihkan($kontak['id']) ?> <br>
+                <!-- P13: Tautan Edit -->
+                <a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" style="font-size: 12px; color: blue;">Edit</a>
+            </td>
+            <td><?= bersihkan($kontak['nama']) ?></td>
+            <td><?= bersihkan($kontak['email']) ?></td>
+            <td><?= bersihkan($kontak['semester']) ?></td>
+            <td><?= bersihkan($kontak['tanggal']) ?></td>
+            <td><?= bersihkan($kontak['jenis_pesan']) ?></td>
+            <td><?= bersihkan($kontak['minat']) ?></td>
+            <td><?= bersihkan($kontak['prodi']) ?></td>
+            <td><?= nl2br(bersihkan($kontak['pesan'])) ?></td>
+        </tr>
+    <?php endforeach; ?>
 							<?php foreach ($data_kontak as $kontak): ?>
 								<tr>
 									<td><?= bersihkan($kontak['id']) ?></td>
