@@ -10,6 +10,9 @@ $result = mysqli_query($koneksi, $query);
 if (!$result) {
 	die("Kueri gagal: " . mysqli_error($koneksi));
 }
+$errors = [];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+}
 
 $data_kontak = [];
 while ($baris = mysqli_fetch_assoc($result)) {
