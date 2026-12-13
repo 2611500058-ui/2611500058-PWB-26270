@@ -1,1 +1,2 @@
 1. menyiapkan direktori dan lingkungan pengembangan pertemuan-13
+2. memeriksa kesiapan basis data dan tabel kontak P13
