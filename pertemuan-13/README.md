@@ -4,3 +4,4 @@
 4. menerima validasi ID dan mengambil satu record
 5. menyelesaikan penugasan pertemuan 13"
 6. menambahkan ekspor basis data praktikum
+7. menyempurnaan mode dan tampilan

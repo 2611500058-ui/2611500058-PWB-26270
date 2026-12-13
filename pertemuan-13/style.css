@@ -10,7 +10,6 @@ body {
   background-color: #eef2f7;
 }
 
-/* Header */
 header {
   background-color: #003366;
   color: #ffffff;
@@ -50,7 +49,6 @@ header h1 {
   cursor: pointer;
 }
 
-/* Navigasi */
 nav ul {
   display: flex;
   flex-direction: column;
@@ -68,7 +66,6 @@ nav a {
   text-decoration: none;
 }
 
-/* Layout utama */
 main {
   display: grid;
   grid-template-columns: 1fr;
@@ -79,7 +76,6 @@ section {
   width: 100%;
 }
 
-/* Bagian Home */
 #home {
   background-color: #ffffff;
   border: 1px solid #d0d7de;
@@ -108,7 +104,6 @@ section {
   border: 1px solid #cbd5e1;
 }
 
-/* Bagian Tentang */
 #about {
   background-color: #ffffff;
   border: 1px solid #d0d7de;
@@ -143,7 +138,6 @@ section {
   border: 1px solid #e6e6e6;
 }
 
-/* Bagian Kontak */
 #contact {
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;
@@ -195,7 +189,6 @@ section {
   cursor: pointer;
 }
 
-/* Footer */
 footer {
   background-color: #003366;
   color: #ffffff;
@@ -217,7 +210,37 @@ footer p {
   color: #2e7d32;
 }
 
-/* Layout untuk viewport yang lebih lebar */
+.flash-message {
+  margin-bottom: 15px;
+  font-weight: bold;
+  padding: 10px;
+  border: 1px solid green;
+}
+
+.flash-message.form-feedback-error {
+  border: 1px solid red;
+}
+
+.error-container {
+  margin-bottom: 15px;
+}
+
+.edit-box {
+  background-color: #fff3cd;
+  padding: 15px;
+  border: 1px solid #ffeeba;
+  margin-bottom: 20px;
+}
+
+.btn-cancel {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #6c757d;
+  color: white;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
 @media (min-width: 768px) {
   nav {
     margin-top: 16px;
@@ -246,4 +269,69 @@ footer p {
   .nav-toggle {
     display: none;
   }
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.card {
+  border: 1px solid #cbd5e1;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.card-header {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.card-id {
+  font-weight: bold;
+  font-size: 15px;
+  margin: 0;
+  color: #003366;
+}
+
+.card-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 10px 0;
+}
+
+.card-divider-bottom {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 12px 0;
+}
+
+.card-body p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.btn-edit {
+  display: inline-block;
+  background-color: #003366;
+  color: white;
+  padding: 6px 14px;
+  text-decoration: none;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.btn-edit:hover {
+  background-color: #002244;
 }

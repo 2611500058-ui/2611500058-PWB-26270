@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $old_input = $_SESSION['old'] ?? [];
 unset($_SESSION['old']);
 
-$query = "SELECT * FROM tbl_kontak_2611500058 ORDER BY id DESC";
+$query = "SELECT * FROM tbl_kontak_2611500058 ORDER BY id ASC";
 $result = mysqli_query($koneksi, $query);
 
 if (!$result) {
@@ -263,14 +263,14 @@ switch ($programStudi) {
 			</p>
 
 			<?php if (isset($_SESSION['flash'])): ?>
-				<div class="form-feedback-<?= $_SESSION['flash']['type'] ?>" style="margin-bottom: 15px; font-weight: bold; padding: 10px; border: 1px solid <?= $_SESSION['flash']['type'] == 'success' ? 'green' : 'red' ?>;">
+				<div class="form-feedback-<?= $_SESSION['flash']['type'] ?> flash-message">
 					<?= htmlspecialchars($_SESSION['flash']['msg']) ?>
 				</div>
 				<?php unset($_SESSION['flash']); ?>
 			<?php endif; ?>
 
 			<?php if (isset($_SESSION['errors']) && !empty($_SESSION['errors'])): ?>
-				<div class="form-feedback-error" style="margin-bottom: 15px;">
+				<div class="form-feedback-error error-container">
 					<ul>
 						<?php foreach ($_SESSION['errors'] as $error): ?>
 							<li><?= htmlspecialchars($error) ?></li>
@@ -281,7 +281,7 @@ switch ($programStudi) {
 			<?php endif; ?>
 
             <?php if ($edit_data): ?>
-                <div style="background-color: #fff3cd; padding: 15px; border: 1px solid #ffeeba; margin-bottom: 20px;">
+                <div class="edit-box">
                     <h3>Edit Data Kontak (ID: <?= bersihkan($edit_data['id']) ?>)</h3>
                     <p><em>*Catatan: Penyimpanan perubahan belum aktif di P13.</em></p>
                     
@@ -332,7 +332,7 @@ switch ($programStudi) {
                         <textarea class="input-form" disabled><?= bersihkan($edit_data['pesan']) ?></textarea>
                     </div>
                     
-                    <a href="index.php#contact" style="display:inline-block; padding: 8px 14px; background-color: #6c757d; color: white; text-decoration: none; margin-top: 10px;">Batal Edit</a>
+                    <a href="index.php#contact" class="btn-cancel">Batal Edit</a>
                 </div>
             <?php endif; ?>
 
@@ -393,44 +393,33 @@ switch ($programStudi) {
 			</form>
 
 			<article id="hasilKontak" class="submission-result" aria-live="polite">
-				<h3>Data Kontak</h3>
+				<h3>Data Kontak dari Basis Data</h3>
 				
 				<?php if (empty($data_kontak)): ?>
 					<p>Belum ada data kontak yang tersimpan.</p>
 				<?php else: ?>
-					<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-						<thead>
-							<tr>
-								<th>ID</th>
-								<th>Nama</th>
-								<th>Email</th>
-								<th>Semester</th>
-								<th>Tanggal</th>
-								<th>Jenis Pesan</th>
-								<th>Minat</th>
-								<th>Prodi</th>
-								<th>Pesan</th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php foreach ($data_kontak as $kontak): ?>
-								<tr>
-									<td>
-                                        <?= bersihkan($kontak['id']) ?> <br>
-                                        <a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" style="font-size: 12px; color: blue;">Edit</a>
-                                    </td>
-									<td><?= bersihkan($kontak['nama']) ?></td>
-									<td><?= bersihkan($kontak['email']) ?></td>
-									<td><?= bersihkan($kontak['semester']) ?></td>
-									<td><?= bersihkan($kontak['tanggal']) ?></td>
-									<td><?= bersihkan($kontak['jenis_pesan']) ?></td>
-									<td><?= bersihkan($kontak['minat']) ?></td>
-									<td><?= bersihkan($kontak['prodi']) ?></td>
-									<td><?= nl2br(bersihkan($kontak['pesan'])) ?></td>
-								</tr>
-							<?php endforeach; ?>
-						</tbody>
-					</table>
+					<div class="card-container">
+						<?php foreach ($data_kontak as $kontak): ?>
+							<div class="card">
+								<div class="card-header">
+									<p class="card-id">ID: <?= bersihkan($kontak['id']) ?></p>
+									<hr class="card-divider">
+									<a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" class="btn-edit">Edit</a>
+								</div>
+								<div class="card-body">
+									<p><strong>Nama:</strong> <?= bersihkan($kontak['nama']) ?></p>
+									<p><strong>Email:</strong> <?= bersihkan($kontak['email']) ?></p>
+									<p><strong>Semester:</strong> <?= bersihkan($kontak['semester']) ?></p>
+									<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($kontak['tanggal']) ?></p>
+									<p><strong>Jenis Pesan:</strong> <?= bersihkan($kontak['jenis_pesan']) ?></p>
+									<p><strong>Topik yang Diminati:</strong> <?= bersihkan($kontak['minat']) ?></p>
+									<p><strong>Program Studi:</strong> <?= bersihkan($kontak['prodi']) ?></p>
+									<hr class="card-divider-bottom">
+									<p><strong>Pesan:</strong> <?= nl2br(bersihkan($kontak['pesan'])) ?></p>
+								</div>
+							</div>
+						<?php endforeach; ?>
+					</div>
 				<?php endif; ?>
 			</article>
 		</section>
