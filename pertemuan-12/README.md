@@ -5,3 +5,4 @@
 5. mengambil dan menormalisasi data formulir P12
 7. mengimplementasikan penyimpanan data menggunakan prepared statement
 8. menyelesaikan penugasan pertemuan 12
+9. menambahkan ekspor basis data praktikum

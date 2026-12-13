@@ -1,0 +1,1 @@
+1. menyiapkan direktori dan lingkungan pengembangan pertemuan-13
