@@ -2,42 +2,32 @@
 session_start();
 require_once("koneksi.php");
 include("fungsi.php");
-$edit_data = null; // Variabel untuk menampung data yang akan diedit
 
-// E.1. Menerima Parameter ID Menggunakan $_GET
+$edit_data = null;
+
 if (isset($_GET['id'])) {
-    // E.2. Validasi ID Menggunakan FILTER_VALIDATE_INT
     $id_edit = filter_var($_GET['id'], FILTER_VALIDATE_INT);
     
-    // E.3. Menangani ID Tidak Valid
     if ($id_edit === false || $id_edit <= 0) {
         $_SESSION['errors'] = ["ID yang diminta tidak valid."];
         header("Location: index.php#contact");
         exit;
     }
 
-    // F.1 & F.2. Menentukan Kueri SELECT & Menyiapkan Statement
     $sql_edit = "SELECT * FROM tbl_kontak_2611500058 WHERE id = ?";
     $stmt_edit = mysqli_prepare($koneksi, $sql_edit);
 
     if ($stmt_edit) {
-        // F.3. Mengikat Parameter ID
         mysqli_stmt_bind_param($stmt_edit, "i", $id_edit);
-        
-        // F.4. Menjalankan Kueri
         mysqli_stmt_execute($stmt_edit);
-        
-        // F.5. Menangani Hasil Record
         $result_edit = mysqli_stmt_get_result($stmt_edit);
         $edit_data = mysqli_fetch_assoc($result_edit);
         
-        // F.6. Memeriksa Kondisi Data Tidak Ditemukan
         if (!$edit_data) {
             $_SESSION['errors'] = ["Data kontak dengan ID $id_edit tidak ditemukan."];
             header("Location: index.php#contact");
             exit;
         }
-        
         mysqli_stmt_close($stmt_edit);
     } else {
         $_SESSION['errors'] = ["Gagal menyiapkan kueri edit."];
@@ -289,66 +279,63 @@ switch ($programStudi) {
 				</div>
 				<?php unset($_SESSION['errors']); ?>
 			<?php endif; ?>
-<?php if ($edit_data): ?>
-    <!-- FORM EDIT MUNCUL DI SINI -->
-    <div style="background-color: #fff3cd; padding: 15px; border: 1px solid #ffeeba; margin-bottom: 20px;">
-        <h3>Edit Data Kontak (ID: <?= bersihkan($edit_data['id']) ?>)</h3>
-        <p><em>*Catatan: Penyimpanan perubahan belum aktif di P13.</em></p>
-        
-        <?php 
-            // G.2. Mengubah Data Minat menjadi Array untuk Prefill Checkbox
-            $minat_edit_array = explode(", ", $edit_data['minat']); 
-        ?>
 
-        <!-- G.4. Menampilkan Nilai Awal pada Input -->
-        <div class="form-group">
-            <label>Nama Lengkap</label><br />
-            <input class="input-form" type="text" value="<?= bersihkan($edit_data['nama']) ?>" disabled />
-        </div>
-        
-        <div class="form-group">
-            <label>Email</label><br />
-            <input class="input-form" type="email" value="<?= bersihkan($edit_data['email']) ?>" disabled />
-        </div>
+            <?php if ($edit_data): ?>
+                <div style="background-color: #fff3cd; padding: 15px; border: 1px solid #ffeeba; margin-bottom: 20px;">
+                    <h3>Edit Data Kontak (ID: <?= bersihkan($edit_data['id']) ?>)</h3>
+                    <p><em>*Catatan: Penyimpanan perubahan belum aktif di P13.</em></p>
+                    
+                    <?php $minat_edit_array = explode(", ", $edit_data['minat']); ?>
 
-        <div class="form-group">
-            <label>Semester</label><br />
-            <input class="input-form" type="number" value="<?= bersihkan($edit_data['semester']) ?>" disabled />
-        </div>
+                    <div class="form-group">
+                        <label>Nama Lengkap</label><br />
+                        <input class="input-form" type="text" value="<?= bersihkan($edit_data['nama']) ?>" disabled />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label><br />
+                        <input class="input-form" type="email" value="<?= bersihkan($edit_data['email']) ?>" disabled />
+                    </div>
 
-        <div class="form-group">
-            <label>Tanggal</label><br />
-            <input class="input-form" type="date" value="<?= bersihkan($edit_data['tanggal']) ?>" disabled />
-        </div>
+                    <div class="form-group">
+                        <label>Semester</label><br />
+                        <input class="input-form" type="number" value="<?= bersihkan($edit_data['semester']) ?>" disabled />
+                    </div>
 
-        <div class="form-group">
-            <p>Jenis Pesan</p>
-            <input type="radio" <?= ($edit_data['jenis_pesan'] == 'pertanyaan') ? 'checked' : '' ?> disabled /> Pertanyaan
-            <input type="radio" <?= ($edit_data['jenis_pesan'] == 'saran') ? 'checked' : '' ?> disabled /> Saran
-        </div>
+                    <div class="form-group">
+                        <label>Tanggal</label><br />
+                        <input class="input-form" type="date" value="<?= bersihkan($edit_data['tanggal']) ?>" disabled />
+                    </div>
 
-        <div class="form-group">
-            <p>Topik yang Diminati</p>
-            <input type="checkbox" <?= in_array('HTML', $minat_edit_array) ? 'checked' : '' ?> disabled /> HTML
-            <input type="checkbox" <?= in_array('CSS', $minat_edit_array) ? 'checked' : '' ?> disabled /> CSS
-        </div>
+                    <div class="form-group">
+                        <p>Jenis Pesan</p>
+                        <input type="radio" <?= ($edit_data['jenis_pesan'] == 'pertanyaan') ? 'checked' : '' ?> disabled /> Pertanyaan
+                        <input type="radio" <?= ($edit_data['jenis_pesan'] == 'saran') ? 'checked' : '' ?> disabled /> Saran
+                    </div>
 
-        <div class="form-group">
-            <label>Program Studi</label><br />
-            <select class="input-form" disabled>
-                <option value="SI" <?= ($edit_data['prodi'] == 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
-                <option value="TI" <?= ($edit_data['prodi'] == 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
-            </select>
-        </div>
+                    <div class="form-group">
+                        <p>Topik yang Diminati</p>
+                        <input type="checkbox" <?= in_array('HTML', $minat_edit_array) ? 'checked' : '' ?> disabled /> HTML
+                        <input type="checkbox" <?= in_array('CSS', $minat_edit_array) ? 'checked' : '' ?> disabled /> CSS
+                    </div>
 
-        <div class="form-group">
-            <label>Pesan</label><br />
-            <textarea class="input-form" disabled><?= bersihkan($edit_data['pesan']) ?></textarea>
-        </div>
-        
-        <a href="index.php#contact" style="display:inline-block; padding: 8px 14px; background-color: #6c757d; color: white; text-decoration: none; margin-top: 10px;">Batal Edit</a>
-    </div>
-<?php endif; ?>
+                    <div class="form-group">
+                        <label>Program Studi</label><br />
+                        <select class="input-form" disabled>
+                            <option value="SI" <?= ($edit_data['prodi'] == 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
+                            <option value="TI" <?= ($edit_data['prodi'] == 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pesan</label><br />
+                        <textarea class="input-form" disabled><?= bersihkan($edit_data['pesan']) ?></textarea>
+                    </div>
+                    
+                    <a href="index.php#contact" style="display:inline-block; padding: 8px 14px; background-color: #6c757d; color: white; text-decoration: none; margin-top: 10px;">Batal Edit</a>
+                </div>
+            <?php endif; ?>
+
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
@@ -426,26 +413,12 @@ switch ($programStudi) {
 							</tr>
 						</thead>
 						<tbody>
-							  <?php foreach ($data_kontak as $kontak): ?>
-        <tr>
-            <td>
-                <?= bersihkan($kontak['id']) ?> <br>
-                <!-- P13: Tautan Edit -->
-                <a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" style="font-size: 12px; color: blue;">Edit</a>
-            </td>
-            <td><?= bersihkan($kontak['nama']) ?></td>
-            <td><?= bersihkan($kontak['email']) ?></td>
-            <td><?= bersihkan($kontak['semester']) ?></td>
-            <td><?= bersihkan($kontak['tanggal']) ?></td>
-            <td><?= bersihkan($kontak['jenis_pesan']) ?></td>
-            <td><?= bersihkan($kontak['minat']) ?></td>
-            <td><?= bersihkan($kontak['prodi']) ?></td>
-            <td><?= nl2br(bersihkan($kontak['pesan'])) ?></td>
-        </tr>
-    <?php endforeach; ?>
 							<?php foreach ($data_kontak as $kontak): ?>
 								<tr>
-									<td><?= bersihkan($kontak['id']) ?></td>
+									<td>
+                                        <?= bersihkan($kontak['id']) ?> <br>
+                                        <a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" style="font-size: 12px; color: blue;">Edit</a>
+                                    </td>
 									<td><?= bersihkan($kontak['nama']) ?></td>
 									<td><?= bersihkan($kontak['email']) ?></td>
 									<td><?= bersihkan($kontak['semester']) ?></td>
