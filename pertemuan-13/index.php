@@ -2,6 +2,47 @@
 session_start();
 require_once("koneksi.php");
 include("fungsi.php");
+$edit_data = null; // Variabel untuk menampung data yang akan diedit
+
+// E.1. Menerima Parameter ID Menggunakan $_GET
+if (isset($_GET['id'])) {
+    // E.2. Validasi ID Menggunakan FILTER_VALIDATE_INT
+    $id_edit = filter_var($_GET['id'], FILTER_VALIDATE_INT);
+    
+    // E.3. Menangani ID Tidak Valid
+    if ($id_edit === false || $id_edit <= 0) {
+        $_SESSION['errors'] = ["ID yang diminta tidak valid."];
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    // F.1 & F.2. Menentukan Kueri SELECT & Menyiapkan Statement
+    $sql_edit = "SELECT * FROM tbl_kontak_2611500058 WHERE id = ?";
+    $stmt_edit = mysqli_prepare($koneksi, $sql_edit);
+
+    if ($stmt_edit) {
+        // F.3. Mengikat Parameter ID
+        mysqli_stmt_bind_param($stmt_edit, "i", $id_edit);
+        
+        // F.4. Menjalankan Kueri
+        mysqli_stmt_execute($stmt_edit);
+        
+        // F.5. Menangani Hasil Record
+        $result_edit = mysqli_stmt_get_result($stmt_edit);
+        $edit_data = mysqli_fetch_assoc($result_edit);
+        
+        // F.6. Memeriksa Kondisi Data Tidak Ditemukan
+        if (!$edit_data) {
+            $_SESSION['errors'] = ["Data kontak dengan ID $id_edit tidak ditemukan."];
+            header("Location: index.php#contact");
+            exit;
+        }
+        
+        mysqli_stmt_close($stmt_edit);
+    } else {
+        $_SESSION['errors'] = ["Gagal menyiapkan kueri edit."];
+    }
+}
 
 $errors = [];
 
