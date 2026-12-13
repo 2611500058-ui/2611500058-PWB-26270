@@ -4,3 +4,4 @@
 4. menambahkan pemeriksaan metode POST pada P12
 5. mengambil dan menormalisasi data formulir P12
 7. mengimplementasikan penyimpanan data menggunakan prepared statement
+8. menyelesaikan penugasan pertemuan 12
