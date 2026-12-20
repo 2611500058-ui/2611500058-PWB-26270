@@ -279,63 +279,16 @@ switch ($programStudi) {
 				</div>
 				<?php unset($_SESSION['errors']); ?>
 			<?php endif; ?>
-
-            <?php if ($edit_data): ?>
-                <div class="edit-box">
-                    <h3>Edit Data Kontak (ID: <?= bersihkan($edit_data['id']) ?>)</h3>
-                    <p><em>*Catatan: Penyimpanan perubahan belum aktif di P13.</em></p>
-                    
-                    <?php $minat_edit_array = explode(", ", $edit_data['minat']); ?>
-
-                    <div class="form-group">
-                        <label>Nama Lengkap</label><br />
-                        <input class="input-form" type="text" value="<?= bersihkan($edit_data['nama']) ?>" disabled />
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Email</label><br />
-                        <input class="input-form" type="email" value="<?= bersihkan($edit_data['email']) ?>" disabled />
-                    </div>
-
-                    <div class="form-group">
-                        <label>Semester</label><br />
-                        <input class="input-form" type="number" value="<?= bersihkan($edit_data['semester']) ?>" disabled />
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tanggal</label><br />
-                        <input class="input-form" type="date" value="<?= bersihkan($edit_data['tanggal']) ?>" disabled />
-                    </div>
-
-                    <div class="form-group">
-                        <p>Jenis Pesan</p>
-                        <input type="radio" <?= ($edit_data['jenis_pesan'] == 'pertanyaan') ? 'checked' : '' ?> disabled /> Pertanyaan
-                        <input type="radio" <?= ($edit_data['jenis_pesan'] == 'saran') ? 'checked' : '' ?> disabled /> Saran
-                    </div>
-
-                    <div class="form-group">
-                        <p>Topik yang Diminati</p>
-                        <input type="checkbox" <?= in_array('HTML', $minat_edit_array) ? 'checked' : '' ?> disabled /> HTML
-                        <input type="checkbox" <?= in_array('CSS', $minat_edit_array) ? 'checked' : '' ?> disabled /> CSS
-                    </div>
-
-                    <div class="form-group">
-                        <label>Program Studi</label><br />
-                        <select class="input-form" disabled>
-                            <option value="SI" <?= ($edit_data['prodi'] == 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
-                            <option value="TI" <?= ($edit_data['prodi'] == 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Pesan</label><br />
-                        <textarea class="input-form" disabled><?= bersihkan($edit_data['pesan']) ?></textarea>
-                    </div>
-                    
-                    <a href="index.php#contact" class="btn-cancel">Batal Edit</a>
-                </div>
-            <?php endif; ?>
-
+<?php
+$nilaiForm = $edit_data ?? $old_input;
+$minatForm = [];
+if ($edit_data) {
+  $minatForm = explode(", ", $edit_data['minat']);
+} elseif (isset($old_input['minat'])) {
+  $minatForm = $old_input['minat'];
+}
+?>
+<h2><?= $edit_data ? "Edit Kontak - ID " . bersihkan($edit_data['id']) : "Kontak" ?></h2>
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
@@ -398,28 +351,20 @@ switch ($programStudi) {
 				<?php if (empty($data_kontak)): ?>
 					<p>Belum ada data kontak yang tersimpan.</p>
 				<?php else: ?>
-					<div class="card-container">
-						<?php foreach ($data_kontak as $kontak): ?>
-							<div class="card">
-								<div class="card-header">
-									<p class="card-id">ID: <?= bersihkan($kontak['id']) ?></p>
-									<hr class="card-divider">
-									<a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact" class="btn-edit">Edit</a>
-								</div>
-								<div class="card-body">
-									<p><strong>Nama:</strong> <?= bersihkan($kontak['nama']) ?></p>
-									<p><strong>Email:</strong> <?= bersihkan($kontak['email']) ?></p>
-									<p><strong>Semester:</strong> <?= bersihkan($kontak['semester']) ?></p>
-									<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($kontak['tanggal']) ?></p>
-									<p><strong>Jenis Pesan:</strong> <?= bersihkan($kontak['jenis_pesan']) ?></p>
-									<p><strong>Topik yang Diminati:</strong> <?= bersihkan($kontak['minat']) ?></p>
-									<p><strong>Program Studi:</strong> <?= bersihkan($kontak['prodi']) ?></p>
-									<hr class="card-divider-bottom">
-									<p><strong>Pesan:</strong> <?= nl2br(bersihkan($kontak['pesan'])) ?></p>
-								</div>
-							</div>
-						<?php endforeach; ?>
-					</div>
+					<?php foreach ($data_kontak as $kontak): ?>
+  <section>
+    <p><strong>ID:</strong> <?= bersihkan($kontak['id']) ?></p>
+    <p><strong>Nama:</strong> <?= bersihkan($kontak['nama']) ?></p>
+    <p><strong>Email:</strong> <?= bersihkan($kontak['email']) ?></p>
+    <p><strong>Semester:</strong> <?= bersihkan($kontak['semester']) ?></p>
+    <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($kontak['tanggal']) ?></p>
+    <p><strong>Jenis Pesan:</strong> <?= bersihkan($kontak['jenis_pesan']) ?></p>
+    <p><strong>Topik yang Diminati:</strong> <?= bersihkan($kontak['minat']) ?></p>
+    <p><strong>Program Studi:</strong> <?= bersihkan($kontak['prodi']) ?></p>
+    <p><strong>Pesan:</strong> <?= nl2br(bersihkan($kontak['pesan'])) ?></p>
+    <p><a href="index.php?id=<?= bersihkan($kontak['id']) ?>#contact">Edit</a></p>
+  </section>
+<?php endforeach; ?>
 				<?php endif; ?>
 			</article>
 		</section>

@@ -311,36 +311,19 @@ switch ($programStudi) {
 				<?php if (empty($data_kontak)): ?>
 					<p>Belum ada data kontak yang tersimpan.</p>
 				<?php else: ?>
-					<table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-						<thead>
-							<tr>
-								<th>ID</th>
-								<th>Nama</th>
-								<th>Email</th>
-								<th>Semester</th>
-								<th>Tanggal</th>
-								<th>Jenis Pesan</th>
-								<th>Minat</th>
-								<th>Prodi</th>
-								<th>Pesan</th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php foreach ($data_kontak as $kontak): ?>
-								<tr>
-									<td><?= bersihkan($kontak['id']) ?></td>
-									<td><?= bersihkan($kontak['nama']) ?></td>
-									<td><?= bersihkan($kontak['email']) ?></td>
-									<td><?= bersihkan($kontak['semester']) ?></td>
-									<td><?= bersihkan($kontak['tanggal']) ?></td>
-									<td><?= bersihkan($kontak['jenis_pesan']) ?></td>
-									<td><?= bersihkan($kontak['minat']) ?></td>
-									<td><?= bersihkan($kontak['prodi']) ?></td>
-									<td><?= nl2br(bersihkan($kontak['pesan'])) ?></td>
-								</tr>
-							<?php endforeach; ?>
-						</tbody>
-					</table>
+					<?php foreach ($data_kontak as $kontak): ?>
+  <section>
+    <p><strong>ID:</strong> <?= bersihkan($kontak['id']) ?></p>
+    <p><strong>Nama:</strong> <?= bersihkan($kontak['nama']) ?></p>
+    <p><strong>Email:</strong> <?= bersihkan($kontak['email']) ?></p>
+    <p><strong>Semester:</strong> <?= bersihkan($kontak['semester']) ?></p>
+    <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($kontak['tanggal']) ?></p>
+    <p><strong>Jenis Pesan:</strong> <?= bersihkan($kontak['jenis_pesan']) ?></p>
+    <p><strong>Topik yang Diminati:</strong> <?= bersihkan($kontak['minat']) ?></p>
+    <p><strong>Program Studi:</strong> <?= bersihkan($kontak['prodi']) ?></p>
+    <p><strong>Pesan:</strong> <?= nl2br(bersihkan($kontak['pesan'])) ?></p>
+  </section>
+<?php endforeach; ?>
 				<?php endif; ?>
 			</article>
 		</section>
