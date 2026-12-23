@@ -129,7 +129,7 @@ Klik Delete -> confirm() -> POST (aksi=hapus, id) -> validasi id -> DELETE ... W
 - Berkas: `index.php`
 - Lokasi: Pemeriksaan daftar aksi formulir POST.
 - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
-- Status: Selesai.
+- Status: selesai.
 
 ## D.2 Validasi Primary Key DELETE
 
