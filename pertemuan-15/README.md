@@ -45,11 +45,11 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 - Fitur UPDATE: [berhasil]
 - Fitur DELETE: Belum tersedia pada baseline P14.
 
-**Catatan hasil pemeriksaan:** [isi]
+**Catatan hasil pemeriksaan:** [Artefak P14 berhasil diperiksa, file `koneksi.php`, `fungsi.php`, dan `index.php` sudah lengkap dan dapat dijalankan. Fitur READ, CREATE, dan UPDATE pada tabel `tbl_kontak_2611500058` sudah berhasil, sedangkan fitur DELETE belum tersedia karena akan ditambahkan pada P15.]
 
-**Status pemeriksaan:** [isi]
+**Status pemeriksaan:** [berhasil]
 
-**Catatan kendala:** [isi]
+**Catatan kendala:** [tidak ada]
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
