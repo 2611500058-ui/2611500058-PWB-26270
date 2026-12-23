@@ -166,10 +166,10 @@ Klik Delete -> confirm() -> POST (aksi=hapus, id) -> validasi id -> DELETE ... W
 - Formulir: POST dengan nilai `aksi` dan `id`.
 - Konfirmasi: JavaScript `confirm()`.
 - Tampilan: Tombol Edit dan Delete pada setiap record.
-- Pengujian pembatalan penghapusan (pilih Cancel): [isi]
-- Pengujian penghapusan dan pesan flash: Berhasil
-- Pemeriksaan data setelah halaman dimuat ulang: [isi]
-- Status: [isi]
+- Pengujian pembatalan penghapusan (pilih Cancel): [data tidak terhapus dan tetap tampil didaftar kontak, tidak muncul pesan flash]
+- Pengujian penghapusan dan pesan flash: [Berhasil menampilkan pesan "kontak berhasil dihapus" setelah menekan tombol DELETE dan memilih OK pada konfirmasi]
+- Pemeriksaan data setelah halaman dimuat ulang: [data yang dihapus sudah tidak tampil didaftar kontak dan tidak kembali muncul stelah direfresh]
+- Status: [berhasil]
 
 ## Perbaikan Galat
 
