@@ -68,22 +68,22 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 
 **Hasil pemeriksaan layanan:**
 
-- Apache: [isi]
-- MySQL: [isi]
+- Apache: [berjalan dengan baik]
+- MySQL: [berjalan dengan baik, database db_pwd_2611500058 dapat diakses dan tabel tbl_kontak_2611500058 tersedia]
 
 **Alamat aplikasi P15:** `http://localhost/pwd/[direktori-proyek]/pertemuan-15/`
 
 **Hasil pengujian aplikasi:**
 
-- Halaman utama: [isi]
-- Tampilan profil dan navigasi: [isi]
-- Penyajian data kontak: [isi]
+- Halaman utama: [berhasil ditampilkan, data kontak dari database muncul dengan lengkap pada tabel]
+- Tampilan profil dan navigasi: [berhasil ditampilkan, profil maahsiswa dan menu navigasi muncul dengan rapi dan dapat di klik]
+- Penyajian data kontak: [berhasil, data kontak ditampilkan sesuai dengan isi database, lengkap dengan tombol edit]
 
-**Catatan hasil pemeriksaan:** [isi]
+**Catatan hasil pemeriksaan:** [basis data berhasil diperiksa dan dapat diakses.koneksi antar aplikasi dan database berjalan normal tanpa error]
 
-**Status pemeriksaan:** [isi]
+**Status pemeriksaan:** [selesai diperiksa, basis data dan tabel kontak siap digunakan untuk pengembangan p15]
 
-**Catatan kendala:** [isi]
+**Catatan kendala:** [tidak ada]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 
