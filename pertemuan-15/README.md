@@ -137,7 +137,7 @@ Klik Delete -> confirm() -> POST (aksi=hapus, id) -> validasi id -> DELETE ... W
 - Variabel: `$idInput` dan `$idHapus`.
 - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
 - Status: Kode validasi telah ditambahkan.
-- Pengujian fungsional: Dilakukan pada tahap G.
+- Pengujian fungsional: Dilakukan pada tahap G .
 
 ## E. Menjalankan Operasi DELETE
 
