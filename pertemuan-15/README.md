@@ -185,4 +185,4 @@ Klik Delete -> confirm() -> POST (aksi=hapus, id) -> validasi id -> DELETE ... W
 - Durasi UAS: 100 menit.
 - Lingkungan pengerjaan: Laragon dan localhost.
 - Pengumpulan: Repositori GitHub dan LMS.
-- Status: [isi]
+- Status: [persiapan teknis dan materi telah diperiksa. ]
