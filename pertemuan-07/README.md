@@ -9,3 +9,8 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 2: Uji localhost
 - Membandingkan halaman pertemuan-07 dengan pertemuan-06.
 - Hasil: berhasil dijalankan dan data yang dikirm langsung muncul 
+
+## Tahap 3: Parameter GET
+- Membaca $_GET['nama'] di index.php.
+- Memperbaiki meta charset, tag <ol>, dan penutup </main>.
+- Hasil:berhasil
