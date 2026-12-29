@@ -34,3 +34,7 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 8: Semua input dan checkbox
 - Membaca semua input POST, mengubah checkbox menjadi minat[], menyesuaikan script.js.
 - Hasil: berhasil
+
+## Tahap 9: Validasi PHP
+- Menambah normalisasi, validasi, dan pesan kesalahan.
+- Hasil: Berhasil. Pesan kesalahan PHP muncul untuk formulir kosong dan email salah.
