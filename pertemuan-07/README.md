@@ -30,3 +30,7 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 7: Menerima data POST
 - Mengganti $_GET menjadi $_POST di index.php.
 - Hasil:Berhasil. Nama tampil di atas halaman dan tidak muncul di URL.
+
+## Tahap 8: Semua input dan checkbox
+- Membaca semua input POST, mengubah checkbox menjadi minat[], menyesuaikan script.js.
+- Hasil: berhasil
