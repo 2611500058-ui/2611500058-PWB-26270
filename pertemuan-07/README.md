@@ -42,3 +42,7 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 10: Keluaran aman
 - Menampilkan data POST dengan htmlspecialchars().
 - Hasil: Berhasil. Data tampil dan <b>Mahasiswa</b> muncul sebagai teks biasa.
+
+## Tahap 11: Session dan PRG
+- Menambah session dan pola Post-Redirect-Get.
+- Hasil: Berhasil. Data tetap tampil setelah dimuat ulang tanpa permintaan kirim ulang.
