@@ -14,3 +14,7 @@ Nama: Anggi Kharisma (2611500058)
 - Membaca $_GET['nama'] di index.php.
 - Memperbaiki meta charset, tag <ol>, dan penutup </main>.
 - Hasil:berhasil
+
+## Tahap 4: Kirim formulir GET
+- Menambahkan contactForm.submit() di script.js.
+- Hasil:peringatan muncul ketika salah stu tidak diisi dan dikirim
