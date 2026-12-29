@@ -27,3 +27,6 @@ Nama: Anggi Kharisma (2611500058)
 - Mengubah method formulir di index.php menjadi post.
 - Hasil:Berhasil. Ctrl+U menunjukkan method="post", tampilan formulir, navigasi, dan tombol tetap ada.
 
+## Tahap 7: Menerima data POST
+- Mengganti $_GET menjadi $_POST di index.php.
+- Hasil:Berhasil. Nama tampil di atas halaman dan tidak muncul di URL.
