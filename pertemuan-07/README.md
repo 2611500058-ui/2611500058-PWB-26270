@@ -22,3 +22,8 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 5: Demonstrasi GET
 - Menyalin index.php menjadi indexGet.php dan mengubah action formulir.
 - Hasil:berhasil
+
+## Tahap 6: Formulir utama POST
+- Mengubah method formulir di index.php menjadi post.
+- Hasil:Berhasil. Ctrl+U menunjukkan method="post", tampilan formulir, navigasi, dan tombol tetap ada.
+
