@@ -43,8 +43,14 @@ if (tanggal === "") {
     formFeedback.textContent = "Tanggal Kunjungan.";
     return;
 }
+const jenisPesan = document.querySelector('input[name="jenis_pesan"]:checked');
+
+if (!jenisPesan) {
+    formFeedback.textContent = "Pilih jenis pesan.";
+    return;
+}
 const topikDipilih = document.querySelectorAll(
-    'input[name="minat"]:checked'
+    'input[name="minat"]:checked, input[name="minat[]"]:checked'
 );
 
 if (topikDipilih.length === 0) {
@@ -70,6 +76,7 @@ if (pesan.length > 300) {
 }
 formFeedback.textContent = "Form berhasil divalidasi.";
 formFeedback.className = "form-feedback-success";
+contactForm.submit();
 });
 contactForm.addEventListener("reset", () => {
     formFeedback.textContent = "";
