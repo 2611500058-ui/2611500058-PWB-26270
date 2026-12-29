@@ -38,3 +38,7 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 9: Validasi PHP
 - Menambah normalisasi, validasi, dan pesan kesalahan.
 - Hasil: Berhasil. Pesan kesalahan PHP muncul untuk formulir kosong dan email salah.
+
+## Tahap 10: Keluaran aman
+- Menampilkan data POST dengan htmlspecialchars().
+- Hasil: Berhasil. Data tampil dan <b>Mahasiswa</b> muncul sebagai teks biasa.
