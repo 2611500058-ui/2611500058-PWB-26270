@@ -18,3 +18,7 @@ Nama: Anggi Kharisma (2611500058)
 ## Tahap 4: Kirim formulir GET
 - Menambahkan contactForm.submit() di script.js.
 - Hasil:peringatan muncul ketika salah stu tidak diisi dan dikirim
+
+## Tahap 5: Demonstrasi GET
+- Menyalin index.php menjadi indexGet.php dan mengubah action formulir.
+- Hasil:berhasil
